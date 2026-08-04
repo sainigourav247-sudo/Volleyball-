@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spike Point Volleyballs — New, Used &amp; Wholesale</title>
+<style>
+  :root{
+    --court-navy:#0b2545;
+    --court-blue:#1d5fbf;
+    --spike-gold:#f2b134;
+    --sand:#f6efe2;
+    --line-white:#ffffff;
+    --ink:#0b2545;
+    --muted:#5b6b83;
+    --danger:#c0392b;
+    --ok:#1a7a4c;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(11,37,69,0.12);
+    --shadow-lg:0 20px 50px rgba(11,37,69,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Arial Black', 'Segoe UI Black', system-ui, sans-serif;
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+    line-height:1.02;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:var(--court-navy);
+    color:var(--line-white);
+    box-shadow:0 4px 20px rgba(0,0,0,0.15);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.25rem;text-transform:uppercase;letter-spacing:-0.01em;}
+  .brand .ball{width:34px;height:34px;flex:none;}
+  .navlinks{display:flex;gap:26px;font-weight:600;font-size:0.92rem;text-transform:uppercase;letter-spacing:0.04em;}
+  .navlinks a{text-decoration:none;opacity:0.85;border-bottom:2px solid transparent;padding-bottom:4px;transition:opacity .2s,border-color .2s;}
+  .navlinks a:hover{opacity:1;border-color:var(--spike-gold);}
+  .navauth{display:flex;align-items:center;gap:10px;}
+  .btn{
+    border:none;border-radius:999px;padding:10px 20px;font-weight:800;
+    font-size:0.85rem;text-transform:uppercase;letter-spacing:0.03em;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-gold{background:var(--spike-gold);color:var(--court-navy);}
+  .btn-gold:hover{box-shadow:0 6px 18px rgba(242,177,52,0.5);}
+  .btn-ghost{background:transparent;color:var(--line-white);border:1.5px solid rgba(255,255,255,0.4);}
+  .btn-ghost:hover{border-color:var(--line-white);}
+  .btn-navy{background:var(--court-navy);color:#fff;}
+  .btn-navy:hover{box-shadow:0 6px 18px rgba(11,37,69,0.35);}
+  .btn-danger{background:var(--danger);color:#fff;}
+  .btn-small{padding:7px 14px;font-size:0.75rem;}
+  .pill{font-size:0.75rem;background:rgba(255,255,255,0.12);padding:6px 12px;border-radius:999px;font-weight:700;}
+  #userChip{display:none;align-items:center;gap:10px;}
+  .hamburger{display:none;background:none;border:none;color:#fff;font-size:1.6rem;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,var(--court-navy) 0%, #123a70 55%, var(--court-blue) 100%);
+    color:#fff;padding:90px 0 120px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 90px),
+                      repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 90px);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;position:relative;}
+  .eyebrow{
+    display:inline-block;background:rgba(242,177,52,0.16);color:var(--spike-gold);
+    font-weight:800;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;margin-bottom:18px;border:1px solid rgba(242,177,52,0.4);
+  }
+  .hero h1{font-size:clamp(2.4rem,5.2vw,4rem);margin:0 0 18px;}
+  .hero h1 span{color:var(--spike-gold);}
+  .hero p{font-size:1.1rem;color:#cfe0f5;max-width:520px;margin:0 0 30px;line-height:1.55;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap;}
+  .hero-stats div{border-left:3px solid var(--spike-gold);padding-left:14px;}
+  .hero-stats b{display:block;font-size:1.6rem;font-weight:900;}
+  .hero-stats span{color:#b9cbe6;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.04em;}
+
+  /* Signature element: CSS-drawn volleyball */
+  .ball-stage{display:flex;align-items:center;justify-content:center;position:relative;}
+  .volleyball{
+    width:min(360px,80%);aspect-ratio:1;border-radius:50%;position:relative;
+    background:radial-gradient(circle at 32% 28%, #ffffff 0%, #f2f4f7 55%, #dfe4ea 100%);
+    box-shadow:var(--shadow-lg), inset -18px -18px 40px rgba(11,37,69,0.18), inset 10px 10px 24px rgba(255,255,255,0.9);
+    animation:floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(6deg);}}
+  .volleyball svg{position:absolute;inset:0;width:100%;height:100%;}
+  @media (prefers-reduced-motion: reduce){.volleyball{animation:none;}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:80px 0;}
+  .section-head{max-width:640px;margin:0 0 44px;}
+  .kicker{color:var(--court-blue);font-weight:800;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;display:block;}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:0 0 12px;}
+  .section-head p{color:var(--muted);font-size:1.02rem;line-height:1.6;margin:0;}
+
+  /* Product tabs */
+  .tabs{display:flex;gap:10px;margin-bottom:34px;flex-wrap:wrap;}
+  .tab{
+    background:#fff;border:1.5px solid rgba(11,37,69,0.14);color:var(--ink);
+    padding:10px 20px;border-radius:999px;font-weight:800;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.03em;
+  }
+  .tab.active{background:var(--court-navy);color:#fff;border-color:var(--court-navy);}
+
+  .grid-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;}
+  .card{
+    background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid rgba(11,37,69,0.06);display:flex;flex-direction:column;
+  }
+  .card-media{
+    aspect-ratio:4/3;background:linear-gradient(135deg,#eef3fb,#dfe9fa);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .card-media .mini-ball{width:56%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#fff 0%,#eef1f5 60%,#d7dee8 100%);
+    box-shadow:inset -8px -8px 18px rgba(11,37,69,0.15), inset 6px 6px 14px rgba(255,255,255,0.9);
+    position:relative;
+  }
+  .card-media .mini-ball svg{position:absolute;inset:0;width:100%;height:100%;}
+  .badge{position:absolute;top:12px;left:12px;background:var(--spike-gold);color:var(--court-navy);
+    font-weight:800;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;padding:5px 10px;border-radius:999px;}
+  .badge.used{background:#e3e8f0;color:var(--court-navy);}
+  .badge.wholesale{background:var(--court-blue);color:#fff;}
+  .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .card-body h3{font-size:1.02rem;text-transform:none;letter-spacing:0;font-weight:800;margin:0;}
+  .card-body .desc{color:var(--muted);font-size:0.88rem;line-height:1.45;margin:0;flex:1;}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+  .price{font-weight:900;font-size:1.2rem;color:var(--court-navy);}
+  .price small{font-weight:600;font-size:0.7rem;color:var(--muted);text-transform:uppercase;}
+  .admin-actions{display:flex;gap:8px;margin-top:10px;}
+  .empty-note{color:var(--muted);font-style:italic;padding:30px 0;}
+
+  /* About */
+  .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+  .about-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;}
+  .about-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;padding:16px 18px;border-radius:12px;box-shadow:var(--shadow);}
+  .about-list .num{font-weight:900;color:var(--spike-gold);background:var(--court-navy);width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex:none;font-size:0.9rem;}
+  .about-list b{display:block;text-transform:uppercase;font-size:0.85rem;letter-spacing:0.02em;margin-bottom:3px;}
+  .about-list p{margin:0;color:var(--muted);font-size:0.88rem;}
+  .about-panel{background:var(--court-navy);color:#fff;border-radius:18px;padding:34px;position:relative;overflow:hidden;}
+  .about-panel h3{margin:0 0 14px;font-size:1.3rem;}
+  .about-panel p{color:#cfe0f5;line-height:1.6;font-size:0.95rem;}
+  .about-panel .stripe{position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(242,177,52,0.15);}
+
+  /* Wholesale strip */
+  .wholesale-strip{background:var(--court-blue);color:#fff;border-radius:20px;padding:44px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;}
+  .wholesale-strip h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.1rem);}
+  .wholesale-strip p{color:#e4edfb;line-height:1.6;margin:0 0 20px;}
+  .wholesale-form{background:#fff;border-radius:14px;padding:22px;color:var(--ink);}
+  .wholesale-form label{display:block;font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin:12px 0 5px;color:var(--muted);}
+  .wholesale-form label:first-child{margin-top:0;}
+  .wholesale-form input,.wholesale-form textarea,.wholesale-form select{
+    width:100%;padding:10px 12px;border-radius:8px;border:1.5px solid #dbe2ee;font-size:0.92rem;font-family:inherit;
+  }
+  .wholesale-form textarea{resize:vertical;min-height:70px;}
+
+  /* Footer */
+  footer{background:var(--court-navy);color:#b9cbe6;padding:50px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:34px;}
+  footer h4{color:#fff;text-transform:uppercase;font-size:0.85rem;letter-spacing:0.05em;margin:0 0 14px;}
+  footer p,footer a{color:#b9cbe6;font-size:0.9rem;line-height:1.7;text-decoration:none;}
+  footer a:hover{color:var(--spike-gold);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.12);padding-top:20px;font-size:0.8rem;text-align:center;color:#8ea3c4;}
+
+  /* Modals */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(11,37,69,0.55);backdrop-filter:blur(2px);
+    display:none;align-items:center;justify-content:center;z-index:200;padding:20px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{background:#fff;border-radius:16px;padding:30px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);position:relative;max-height:88vh;overflow:auto;}
+  .modal h3{margin:0 0 4px;font-size:1.3rem;}
+  .modal .sub{color:var(--muted);font-size:0.85rem;margin:0 0 20px;}
+  .modal label{display:block;font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin:14px 0 5px;color:var(--muted);}
+  .modal label:first-of-type{margin-top:0;}
+  .modal input,.modal select,.modal textarea{width:100%;padding:11px 12px;border-radius:9px;border:1.5px solid #dbe2ee;font-size:0.95rem;font-family:inherit;}
+  .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.4rem;color:var(--muted);line-height:1;}
+  .modal-actions{margin-top:20px;display:flex;gap:10px;}
+  .modal-actions .btn{flex:1;}
+  .switch-line{margin-top:16px;font-size:0.85rem;color:var(--muted);text-align:center;}
+  .switch-line a{color:var(--court-blue);font-weight:700;text-decoration:none;}
+  .form-msg{font-size:0.82rem;margin-top:10px;padding:9px 12px;border-radius:8px;display:none;}
+  .form-msg.error{display:block;background:#fdecea;color:var(--danger);}
+  .form-msg.ok{display:block;background:#e9f8f0;color:var(--ok);}
+
+  /* Admin panel section */
+  #adminSection{display:none;background:#fff8ea;border-top:3px solid var(--spike-gold);border-bottom:3px solid var(--spike-gold);}
+  .admin-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:30px;}
+  .admin-form{background:#fff;border-radius:16px;padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px;margin-bottom:34px;}
+  .admin-form .full{grid-column:1/-1;}
+  .admin-form label{display:block;font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin:0 0 5px;color:var(--muted);}
+  .admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:10px 12px;border-radius:8px;border:1.5px solid #dbe2ee;font-size:0.9rem;font-family:inherit;}
+  .admin-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+  .admin-table th,.admin-table td{padding:12px 14px;text-align:left;font-size:0.85rem;border-bottom:1px solid #eef1f6;}
+  .admin-table th{background:#f4f6fa;text-transform:uppercase;font-size:0.72rem;letter-spacing:0.04em;color:var(--muted);}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .ball-stage{order:-1;}
+    .about-wrap{grid-template-columns:1fr;}
+    .wholesale-strip{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .hamburger{display:block;}
+  }
+  @media(max-width:520px){
+    .admin-form{grid-template-columns:1fr;}
+  }
+  :focus-visible{outline:3px solid var(--spike-gold);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="brand">
+      <svg class="ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><path d="M50 4a46 46 0 0 1 40 68" stroke="#1d5fbf" stroke-width="6" fill="none"/><path d="M50 4a46 46 0 0 0-40 68" stroke="#f2b134" stroke-width="6" fill="none"/><path d="M10 72a46 46 0 0 0 80 0" stroke="#0b2545" stroke-width="6" fill="none"/></svg>
+      Spike Point
+    </a>
+    <nav class="navlinks">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#wholesale">Wholesale</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="navauth">
+      <div id="guestButtons">
+        <button class="btn btn-ghost" id="openLogin">Log In</button>
+        <button class="btn btn-gold" id="openSignup">Sign Up</button>
+      </div>
+      <div id="userChip">
+        <span class="pill" id="userEmailLabel"></span>
+        <span class="pill" id="adminPill" style="display:none;background:var(--spike-gold);color:var(--court-navy);">Admin</span>
+        <button class="btn btn-ghost btn-small" id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">New · Used · Wholesale</span>
+      <h1>Volleyballs for<br>every <span>level of the game</span>.</h1>
+      <p>Spike Point supplies brand-new match balls, budget-friendly used balls, and bulk wholesale orders for clubs, schools and sports shops — all in one place.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-gold">Browse Products</a>
+        <a href="#wholesale" class="btn btn-ghost">Get Wholesale Pricing</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>3</b><span>Ball Categories</span></div>
+        <div><b>100%</b><span>Quality Checked</span></div>
+        <div><b>Bulk</b><span>Wholesale Ready</span></div>
+      </div>
+    </div>
+    <div class="ball-stage">
+      <div class="volleyball">
+        <svg viewBox="0 0 200 200">
+          <path d="M100 6 A94 94 0 0 1 172 150" stroke="#1d5fbf" stroke-width="10" fill="none"/>
+          <path d="M100 6 A94 94 0 0 0 28 150" stroke="#f2b134" stroke-width="10" fill="none"/>
+          <path d="M12 130 A94 94 0 0 0 188 130" stroke="#0b2545" stroke-width="10" fill="none"/>
+          <path d="M100 6 L100 60" stroke="#0b2545" stroke-width="8" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Shop the range</span>
+      <h2>New, used &amp; wholesale volleyballs</h2>
+      <p>Every ball is listed by our team. Sign in to place an order, or contact us directly using the details on any product.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="new">New</button>
+      <button class="tab" data-filter="used">Used</button>
+      <button class="tab" data-filter="wholesale">Wholesale</button>
+    </div>
+    <div class="grid-products" id="productGrid">
+      <p class="empty-note">Loading products…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" style="background:#fff;">
+  <div class="wrap about-wrap">
+    <div>
+      <span class="kicker">Why buy from us</span>
+      <h2 style="margin:0 0 26px;">Details about our volleyballs</h2>
+      <ul class="about-list">
+        <li><span class="num">1</span><div><b>New match balls</b><p>Full-size, regulation-weight balls in classic panel colours, suited for league, school and club play.</p></div></li>
+        <li><span class="num">2</span><div><b>Used / second-hand balls</b><p>Inspected and cleaned balls at a lower price — a good option for practice sessions and casual play.</p></div></li>
+        <li><span class="num">3</span><div><b>Wholesale supply</b><p>Bulk orders for shops, schools and clubs, with pricing that scales down per ball as quantity goes up.</p></div></li>
+      </ul>
+    </div>
+    <div class="about-panel">
+      <div class="stripe"></div>
+      <h3>How ordering works</h3>
+      <p>Browse the catalogue above and note the ball you want. Create a free account to save your details, then reach out through the contact section or the wholesale form with the product name and quantity. Our team will confirm price and delivery with you directly.</p>
+      <p style="margin-top:16px;">Have a shop or team? Use the wholesale enquiry form below to get bulk pricing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHOLESALE ============ -->
+<section id="wholesale">
+  <div class="wrap">
+    <div class="wholesale-strip">
+      <div>
+        <h2>Buying in bulk?</h2>
+        <p>Sports shops, schools and clubs can order new or used volleyballs by the dozen or by the case. Tell us what you need below and we'll get back to you with wholesale pricing.</p>
+        <p style="font-size:0.85rem;opacity:0.85;">This form is for enquiries only — no online payment is collected here.</p>
+      </div>
+      <form class="wholesale-form" id="wholesaleForm">
+        <label for="wName">Name</label>
+        <input type="text" id="wName" required>
+        <label for="wContact">Phone or email</label>
+        <input type="text" id="wContact" required>
+        <label for="wQty">Approx. quantity</label>
+        <input type="text" id="wQty" placeholder="e.g. 50 balls" required>
+        <label for="wMsg">Message</label>
+        <textarea id="wMsg" placeholder="Ball type, delivery city, timeline…"></textarea>
+        <button type="submit" class="btn btn-navy" style="width:100%;margin-top:16px;">Send Enquiry</button>
+        <div class="form-msg" id="wholesaleMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN PANEL (hidden unless admin) ============ -->
+<section id="adminSection">
+  <div class="wrap">
+    <div class="admin-head">
+      <div>
+        <span class="kicker">Admin only</span>
+        <h2 style="margin:0;">Manage products</h2>
+      </div>
+    </div>
+    <form class="admin-form" id="adminForm">
+      <div>
+        <label>Product name</label>
+        <input type="text" id="pName" required>
+      </div>
+      <div>
+        <label>Category</label>
+        <select id="pCategory">
+          <option value="new">New</option>
+          <option value="used">Used</option>
+          <option value="wholesale">Wholesale</option>
+        </select>
+      </div>
+      <div>
+        <label>Price</label>
+        <input type="text" id="pPrice" placeholder="e.g. 1200 or 1200/dozen" required>
+      </div>
+      <div>
+        <label>Stock / notes</label>
+        <input type="text" id="pStock" placeholder="e.g. 12 in stock">
+      </div>
+      <div class="full">
+        <label>Description</label>
+        <textarea id="pDesc" rows="2" placeholder="Short details about this ball"></textarea>
+      </div>
+      <div class="full" style="display:flex;gap:10px;">
+        <button type="submit" class="btn btn-navy">Add Product</button>
+        <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="display:none;border-color:#c7d2e2;color:var(--ink);">Cancel Edit</button>
+      </div>
+      <div class="form-msg full" id="adminMsg"></div>
+    </form>
+
+    <table class="admin-table" id="adminTable">
+      <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+      <tbody id="adminTableBody"><tr><td colspan="5" style="color:var(--muted);">No products yet.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Spike Point Volleyballs</h4>
+        <p>Sale of new and used volleyballs, plus wholesale supply for shops, schools and clubs.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <p><a href="#products">New balls</a></p>
+        <p><a href="#products">Used balls</a></p>
+        <p><a href="#wholesale">Wholesale</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Reach out via the wholesale form above, or sign in to message us about a specific product.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Spike Point Volleyballs. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal-backdrop" id="loginBackdrop">
+  <div class="modal">
+    <button class="modal-close" data-close>&times;</button>
+    <h3>Log in</h3>
+    <p class="sub">Access your account to place orders.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" required>
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" required>
+      <div class="modal-actions"><button type="submit" class="btn btn-navy">Log In</button></div>
+      <div class="form-msg" id="loginMsg"></div>
+    </form>
+    <p class="switch-line">New here? <a href="#" id="toSignup">Create an account</a></p>
+  </div>
+</div>
+
+<!-- ============ SIGNUP MODAL ============ -->
+<div class="modal-backdrop" id="signupBackdrop">
+  <div class="modal">
+    <button class="modal-close" data-close>&times;</button>
+    <h3>Create account</h3>
+    <p class="sub">Sign up as a customer to place orders.</p>
+    <form id="signupForm">
+      <label for="signupName">Full name</label>
+      <input type="text" id="signupName" required>
+      <label for="signupEmail">Email</label>
+      <input type="email" id="signupEmail" required>
+      <label for="signupPassword">Password</label>
+      <input type="password" id="signupPassword" minlength="6" required>
+      <div class="modal-actions"><button type="submit" class="btn btn-gold">Sign Up</button></div>
+      <div class="form-msg" id="signupMsg"></div>
+    </form>
+    <p class="switch-line">Already have an account? <a href="#" id="toLogin">Log in</a></p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, onAuthStateChanged, updateProfile
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+    onSnapshot, serverTimestamp, query, orderBy
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // ---- Your Firebase configuration ----
+  const firebaseConfig = {
+    apiKey: "AIzaSyDiQxvH5j5QOqS3UxB19HTSEp-ScDoYSoY",
+    authDomain: "volleyball-20bb6.firebaseapp.com",
+    projectId: "volleyball-20bb6",
+    storageBucket: "volleyball-20bb6.firebasestorage.app",
+    messagingSenderId: "186274835123",
+    appId: "1:186274835123:web:6b1d7bc115d048c2e55ec6",
+    measurementId: "G-102HZSSEDB"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // ---- Set the email address(es) allowed to see the Admin Panel ----
+  const ADMIN_EMAILS = ["admin@spikepoint.com"]; // <-- change this to your real admin email
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---------- Modal helpers ----------
+  const loginBackdrop = document.getElementById("loginBackdrop");
+  const signupBackdrop = document.getElementById("signupBackdrop");
+  function openModal(el){ el.classList.add("open"); }
+  function closeModal(el){ el.classList.remove("open"); }
+
+  document.getElementById("openLogin").onclick = () => openModal(loginBackdrop);
+  document.getElementById("openSignup").onclick = () => openModal(signupBackdrop);
+  document.getElementById("toSignup").onclick = (e) => { e.preventDefault(); closeModal(loginBackdrop); openModal(signupBackdrop); };
+  document.getElementById("toLogin").onclick = (e) => { e.preventDefault(); closeModal(signupBackdrop); openModal(loginBackdrop); };
+  document.querySelectorAll("[data-close]").forEach(btn => btn.onclick = () => { closeModal(loginBackdrop); closeModal(signupBackdrop); });
+  [loginBackdrop, signupBackdrop].forEach(bd => bd.addEventListener("click", e => { if(e.target === bd) closeModal(bd); }));
+
+  function showMsg(el, text, isError){
+    el.textContent = text;
+    el.className = "form-msg " + (isError ? "error" : "ok");
+  }
+
+  // ---------- Auth: Signup ----------
+  document.getElementById("signupForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const msg = document.getElementById("signupMsg");
+    try{
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      if(name) await updateProfile(cred.user, { displayName: name });
+      showMsg(msg, "Account created! You're now logged in.", false);
+      setTimeout(() => closeModal(signupBackdrop), 900);
+    }catch(err){
+      showMsg(msg, humanError(err), true);
+    }
+  });
+
+  // ---------- Auth: Login ----------
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const msg = document.getElementById("loginMsg");
+    try{
+      await signInWithEmailAndPassword(auth, email, password);
+      showMsg(msg, "Logged in!", false);
+      setTimeout(() => closeModal(loginBackdrop), 700);
+    }catch(err){
+      showMsg(msg, humanError(err), true);
+    }
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+  function humanError(err){
+    const map = {
+      "auth/email-already-in-use": "That email is already registered.",
+      "auth/invalid-email": "That email address looks invalid.",
+      "auth/weak-password": "Password should be at least 6 characters.",
+      "auth/user-not-found": "No account found with that email.",
+      "auth/wrong-password": "Incorrect password.",
+      "auth/invalid-credential": "Email or password is incorrect."
+    };
+    return map[err.code] || "Something went wrong. Please try again.";
+  }
+
+  // ---------- Auth state ----------
+  onAuthStateChanged(auth, (user) => {
+    const guest = document.getElementById("guestButtons");
+    const chip = document.getElementById("userChip");
+    const adminSection = document.getElementById("adminSection");
+    const adminPill = document.getElementById("adminPill");
+    if(user){
+      guest.style.display = "none";
+      chip.style.display = "flex";
+      document.getElementById("userEmailLabel").textContent = user.displayName || user.email;
+      const isAdmin = ADMIN_EMAILS.includes(user.email);
+      adminPill.style.display = isAdmin ? "inline-block" : "none";
+      adminSection.style.display = isAdmin ? "block" : "none";
+    } else {
+      guest.style.display = "block";
+      chip.style.display = "none";
+      adminSection.style.display = "none";
+    }
+  });
+
+  // ---------- Products: live catalogue ----------
+  const productGrid = document.getElementById("productGrid");
+  const adminTableBody = document.getElementById("adminTableBody");
+  let allProducts = [];
+  let currentFilter = "all";
+  let editingId = null;
+
+  const ballIconSVG = `<svg viewBox="0 0 200 200">
+      <path d="M100 6 A94 94 0 0 1 172 150" stroke="#1d5fbf" stroke-width="9" fill="none"/>
+      <path d="M100 6 A94 94 0 0 0 28 150" stroke="#f2b134" stroke-width="9" fill="none"/>
+      <path d="M12 130 A94 94 0 0 0 188 130" stroke="#0b2545" stroke-width="9" fill="none"/>
+    </svg>`;
+
+  const productsCol = collection(db, "products");
+  const productsQuery = query(productsCol, orderBy("createdAt", "desc"));
+
+  onSnapshot(productsQuery, (snap) => {
+    allProducts = [];
+    snap.forEach(d => allProducts.push({ id: d.id, ...d.data() }));
+    renderProducts();
+    renderAdminTable();
+  }, (err) => {
+    productGrid.innerHTML = `<p class="empty-note">Couldn't load products (${err.message}). Make sure Firestore is enabled for this project.</p>`;
+  });
+
+  function renderProducts(){
+    const list = currentFilter === "all" ? allProducts : allProducts.filter(p => p.category === currentFilter);
+    if(list.length === 0){
+      productGrid.innerHTML = `<p class="empty-note">No products listed yet${currentFilter !== "all" ? " in this category" : ""}. Check back soon.</p>`;
+      return;
+    }
+    productGrid.innerHTML = list.map(p => `
+      <div class="card">
+        <div class="card-media">
+          <span class="badge ${p.category === 'used' ? 'used' : p.category === 'wholesale' ? 'wholesale' : ''}">${labelFor(p.category)}</span>
+          <div class="mini-ball">${ballIconSVG}</div>
+        </div>
+        <div class="card-body">
+          <h3>${escapeHTML(p.name || "Volleyball")}</h3>
+          <p class="desc">${escapeHTML(p.description || "")}</p>
+          <div class="price-row">
+            <span class="price">${escapeHTML(p.price || "")}</span>
+            <small>${escapeHTML(p.stock || "")}</small>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function labelFor(cat){
+    return cat === "used" ? "Used" : cat === "wholesale" ? "Wholesale" : "New";
+  }
+
+  function escapeHTML(str){
+    const div = document.createElement("div");
+    div.textContent = str ?? "";
+    return div.innerHTML;
+  }
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      currentFilter = tab.dataset.filter;
+      renderProducts();
+    });
+  });
+
+  // ---------- Admin: add / edit / delete products ----------
+  const adminForm = document.getElementById("adminForm");
+  const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+  adminForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("adminMsg");
+    const data = {
+      name: document.getElementById("pName").value.trim(),
+      category: document.getElementById("pCategory").value,
+      price: document.getElementById("pPrice").value.trim(),
+      stock: document.getElementById("pStock").value.trim(),
+      description: document.getElementById("pDesc").value.trim(),
+    };
+    try{
+      if(editingId){
+        await updateDoc(doc(db, "products", editingId), data);
+        showMsg(msg, "Product updated.", false);
+        exitEditMode();
+      } else {
+        data.createdAt = serverTimestamp();
+        await addDoc(productsCol, data);
+        showMsg(msg, "Product added.", false);
+      }
+      adminForm.reset();
+    }catch(err){
+      showMsg(msg, "Couldn't save product: " + err.message, true);
+    }
+  });
+
+  cancelEditBtn.addEventListener("click", exitEditMode);
+
+  function exitEditMode(){
+    editingId = null;
+    adminForm.reset();
+    cancelEditBtn.style.display = "none";
+    adminForm.querySelector("button[type=submit]").textContent = "Add Product";
+  }
+
+  function renderAdminTable(){
+    if(allProducts.length === 0){
+      adminTableBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No products yet.</td></tr>`;
+      return;
+    }
+    adminTableBody.innerHTML = allProducts.map(p => `
+      <tr>
+        <td>${escapeHTML(p.name)}</td>
+        <td>${labelFor(p.category)}</td>
+        <td>${escapeHTML(p.price)}</td>
+        <td>${escapeHTML(p.stock || "—")}</td>
+        <td>
+          <button class="btn btn-navy btn-small" data-edit="${p.id}">Edit</button>
+          <button class="btn btn-danger btn-small" data-del="${p.id}">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+
+    adminTableBody.querySelectorAll("[data-edit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = allProducts.find(x => x.id === btn.dataset.edit);
+        if(!p) return;
+        editingId = p.id;
+        document.getElementById("pName").value = p.name || "";
+        document.getElementById("pCategory").value = p.category || "new";
+        document.getElementById("pPrice").value = p.price || "";
+        document.getElementById("pStock").value = p.stock || "";
+        document.getElementById("pDesc").value = p.description || "";
+        cancelEditBtn.style.display = "inline-block";
+        adminForm.querySelector("button[type=submit]").textContent = "Save Changes";
+        adminForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+    adminTableBody.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if(!confirm("Delete this product?")) return;
+        await deleteDoc(doc(db, "products", btn.dataset.del));
+      });
+    });
+  }
+
+  // ---------- Wholesale enquiry form ----------
+  document.getElementById("wholesaleForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("wholesaleMsg");
+    try{
+      await addDoc(collection(db, "wholesaleEnquiries"), {
+        name: document.getElementById("wName").value.trim(),
+        contact: document.getElementById("wContact").value.trim(),
+        quantity: document.getElementById("wQty").value.trim(),
+        message: document.getElementById("wMsg").value.trim(),
+        createdAt: serverTimestamp()
+      });
+      showMsg(msg, "Thanks! Your enquiry has been sent — we'll be in touch.", false);
+      e.target.reset();
+    }catch(err){
+      showMsg(msg, "Couldn't send enquiry: " + err.message, true);
+    }
+  });
+</script>
+</body>
+</html>
